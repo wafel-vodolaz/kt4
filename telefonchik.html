@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coffee Blog</title>
+    <style>
+     
+        * {
+            box-sizing: border-box;
+        }
+
+        body { 
+            font-family: Arial, sans-serif; 
+            margin: 0;
+            padding: 20px; 
+            background-color: #94c9f893; 
+        }
+
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        h1 { 
+            font-family: "Times New Roman", Times, serif; 
+            font-size: 36px; 
+            margin-top: 0;
+            margin-bottom: 20px; 
+        }
+
+        .form-group { 
+            margin-bottom: 15px; 
+        }
+
+        label { 
+            display: block; 
+            margin-bottom: 5px; 
+            font-weight: bold;
+        }
+
+
+        input[type="text"], select, textarea { 
+            font-family: Arial, sans-serif; 
+            font-size: 16px; 
+            padding: 8px; 
+            background-color: #ffffff; 
+            border: 1px solid #555;
+            border-radius: 4px;
+            width: 100%;
+            max-width: 450px; 
+        }
+
+        textarea { 
+            height: 80px; 
+            resize: vertical;
+        }
+
+        .radio-group { 
+            margin-top: 5px; 
+        }
+
+        .radio-option { 
+            display: flex; 
+            align-items: center; 
+            margin-bottom: 8px; 
+        }
+
+        .radio-option input { 
+            margin-right: 8px; 
+            width: 18px;
+            height: 18px;
+        }
+
+        .radio-option label {
+            display: inline;
+            margin-bottom: 0;
+            font-weight: normal;
+        }
+
+        button { 
+            padding: 10px 20px; 
+            font-size: 16px; 
+            margin-bottom: 25px; 
+            cursor: pointer; 
+            background-color: #ffffff;
+            border: 2px solid black;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        button:active {
+            background-color: #e0e0e0;
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            background-color: #ffffff;
+            border: 2px solid black;
+        }
+
+        table { 
+            border-collapse: collapse; 
+            width: 100%; 
+            min-width: 600px;
+        }
+
+        th, td { 
+            border: 1px solid black; 
+            padding: 10px; 
+            text-align: left; 
+            vertical-align: middle; 
+        }
+
+        th { 
+            font-weight: bold; 
+            background-color: #f2f2f2;
+        }
+
+        .table-img { 
+            max-width: 80px; 
+            max-height: 80px; 
+            display: block; 
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 15px;
+            }
+            h1 {
+                font-size: 28px;
+            }
+            input[type="text"], select, textarea {
+                max-width: 100%;
+            }
+            button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Coffee Blog</h1>
+
+        <form id="coffeeForm">
+            <div class="form-group">
+                <label for="drink-name">Название напитка</label>
+                <input type="text" id="drink-name" placeholder="Айс латте" required>
+            </div>
+
+            <div class="form-group">
+                <label for="coffee-type">Сорт кофе</label>
+                <select id="coffee-type">
+                    <option value="Гватемала">Гватемала</option>
+                    <option value="Эфиопия">Эфиопия</option>
+                    <option value="Бразилия">Бразилия</option>
+                    <option value="Колумбия">Колумбия</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Крепость обжарки:</label>
+                <div class="radio-group">
+                    <div class="radio-option">
+                        <input type="radio" id="strong" name="roast" value="Крепкая">
+                        <label for="strong">Крепкая</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" id="medium" name="roast" value="Средняя" checked>
+                        <label for="medium">Средняя</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" id="light" name="roast" value="Легкая">
+                        <label for="light">Легкая</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="image-url">Изображение</label>
+                <input type="text" id="image-url" placeholder="http://site.com/img.png">
+            </div>
+
+            <div class="form-group">
+                <label for="price">Стоимость напитка</label>
+                <input type="text" id="price" placeholder="100">
+            </div>
+
+            <div class="form-group">
+                <label for="description">Описание:</label>
+                <textarea id="description" placeholder="Немного про напиток"></textarea>
+            </div>
+
+            <button type="button" onclick="addCoffeeRow()">Добавить напиток</button>
+        </form>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Изображение</th>
+                        <th>Название</th>
+                        <th>Сорт</th>
+                        <th>Крепость обжарки</th>
+                        <th>Стоимость</th>
+                        <th>Описание</th>
+                    </tr>
+                </thead>
+                <tbody id="coffeeTableBody">
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        function addCoffeeRow() {
+            const name = document.getElementById('drink-name').value || 'Без названия';
+            const type = document.getElementById('coffee-type').value;
+            
+            const roastRadio = document.querySelector('input[name="roast"]:checked');
+            const roast = roastRadio ? roastRadio.value : 'Не указана';
+            
+            const imgUrl = document.getElementById('image-url').value;
+            const price = document.getElementById('price').value || '0';
+            const desc = document.getElementById('description').value || '-';
+
+            const tableBody = document.getElementById('coffeeTableBody');
+            const newRow = document.createElement('tr');
+
+            let imgHtml = 'Нет фото';
+            if (imgUrl.trim() !== '') {
+                imgHtml = `<img src="${imgUrl}" alt="${name}" class="table-img">`;
+            }
+
+            newRow.innerHTML = `
+                <td>${imgHtml}</td>
+                <td>${name}</td>
+                <td>${type}</td>
+                <td>${roast}</td>
+                <td>${price}</td>
+                <td>${desc}</td>
+            `;
+
+            tableBody.appendChild(newRow);
+
+            document.getElementById('coffeeForm').reset();
+        }
+    </script>
+
+</body>
+</html>
